@@ -19,9 +19,9 @@ const u=()=>{let a=o('-')||o('+')?[4,t[i++][5],u()]:q();for(;o('%');i++)a=[5,a];
 const c=b(b(b(b(b(u,['^']),['*','/']),['+','-']),['&']),['=','<>','<','>','<=','>=']);
 return c()}
 function W(s){
-const M=new Map(),O2=[];
+const M=new Map(),Q=[];
 for(const l of s.split('\n')){if(!l)continue;const[rf,ct]=l.split('\t'),[c,r]=at(rf),x={c,r,rf};
-if(ct[0]==='='){x.a=P(ct.slice(1));O2.push(x)}else x.v=ct[0]==="'"?ct.slice(1):ct==='TRUE'?true:ct==='FALSE'?false:/^-?\d+(\.\d+)?$/.test(ct)?+ct:ct;
+if(ct[0]==='='){x.a=P(ct.slice(1));Q.push(x)}else x.v=ct[0]==="'"?ct.slice(1):ct==='TRUE'?true:ct==='FALSE'?false:/^-?\d+(\.\d+)?$/.test(ct)?+ct:ct;
 M.set(r*32+c,x)}
 // lazy cycles: re-entering a cell on stack K marks K[i..] cyclic (G)
 const G=new Set(),K=[];
@@ -75,5 +75,5 @@ if(m===0&&y<0)return D;
 const p=Math.pow(m,y);return Number.isNaN(p)?U:fi(p)}
 return V}
 const fm=v=>E(v)?v.e:typeof v=='boolean'?(v?'TRUE':'FALSE'):typeof v=='string'?JSON.stringify(v):v===null?'0':''+(v||0);
-return O2.map(x=>x.rf+'\t'+fm(get(x.c,x.r))+'\n').join('')}
+return Q.map(x=>x.rf+'\t'+fm(get(x.c,x.r))+'\n').join('')}
 for(const id of fs.readdirSync(I)){fs.mkdirSync(O+'/'+id,{recursive:true});fs.writeFileSync(O+'/'+id+'/values.txt',W(fs.readFileSync(I+'/'+id+'/workbook.txt','utf8')))}
