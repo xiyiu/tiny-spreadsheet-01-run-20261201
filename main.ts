@@ -23,6 +23,7 @@ const M=new Map(),O2=[];
 for(const l of s.split('\n')){if(!l)continue;const[rf,ct]=l.split('\t'),[c,r]=at(rf),x={c,r,rf};
 if(ct[0]==='='){x.a=P(ct.slice(1));O2.push(x)}else x.v=ct[0]==="'"?ct.slice(1):ct==='TRUE'?true:ct==='FALSE'?false:/^-?\d+(\.\d+)?$/.test(ct)?+ct:ct;
 M.set(r*32+c,x)}
+// lazy cycles: re-entering a cell on stack K marks K[i..] cyclic (G)
 const G=new Set(),K=[];
 const get=(c,r)=>{const x=M.get(r*32+c);if(!x)return null;if(!x.a)return x.v;if(x.v!==undefined)return x.v;const i=K.indexOf(x);if(i>=0){for(let j=i;j<K.length;j++)G.add(K[j]);return C}if(G.has(x))return C;K.push(x);try{x.v=ev(x.a)}catch(e){x.v=E(e)?e:V}if(x.v===null)x.v=0;K.pop();if(G.has(x))x.v=C;return x.v};
 const NT=/^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
